@@ -4,6 +4,7 @@ I just checked new and old boxes for disk space:
 
 OLD:
 
+```
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/xvda1      7.8G  2.7G  4.8G  36% /
 none            4.0K     0  4.0K   0% /sys/fs/cgroup
@@ -13,9 +14,11 @@ none            5.0M     0  5.0M   0% /run/lock
 none            3.7G     0  3.7G   0% /run/shm
 none            100M     0  100M   0% /run/user
 /dev/xvdb        30G   45M   28G   1% /mnt
+```
 
 NEW:
 
+```
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/xvda1      7.8G  1.2G  6.2G  16% /
 none            4.0K     0  4.0K   0% /sys/fs/cgroup
@@ -25,6 +28,7 @@ none            5.0M     0  5.0M   0% /run/lock
 none            3.7G     0  3.7G   0% /run/shm
 none            100M     0  100M   0% /run/user
 /dev/xvdb        30G   45M   28G   1% /mnt
+```
 
 So it looks like we are not critically running out of space just yet.
 
@@ -32,7 +36,7 @@ I modified the install script at https://github.com/saasbook/rag/blob/master/ubu
 
 After entering the ssh key I got these errors:
 
-
+```
 $ sudo chmod 0600 id_rsa
 chmod: cannot access ‘id_rsa’: No such file or directory
 
@@ -55,6 +59,7 @@ $ bundle-install-ifmissing
 ./install.sh: line 20: bundle: command not found
 $ bundle install
 ./install.sh: line 34: bundle: command not found
+```
 
 I've made a few fixes to the script, and got to the bundle bit, but that fails like so:
 
