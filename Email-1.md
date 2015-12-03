@@ -95,7 +95,9 @@ Completed in 18.401020025 seconds.
 
 which is also the last thing I see when I attach to the grader tmux session, so I kill it with ctrl-c and restart using the stored command:
 
+```
 $ while true; do bundle exec ruby run_autograder.rb /home/ubuntu/rag_production/config/config.yml; done
+```
 
 So the grader is now running again (and hopefully draining the queues), but I guess we may have the same problem again if some students code causes the system to exit again.
 
