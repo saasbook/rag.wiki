@@ -1,4 +1,31 @@
-#Autograder Operation: 
+#Using the Autograder:
+RAG provides autograding as a service. Set up the grader payload correctly for your assignment, and our RAG instance will handle grading student submissions for you. RAG provides a flexible variety of grading engines, allows you to set arbitrary late penalties, gives students feedback on what tests they failed, and allows you to create your own assignments and can use.
+
+## The grader payload
+```
+    <problem>
+  <coderesponse queuename="cs169-rev-development">   <!-- queue name should match the name of queue you asked edX to create in step 1 above -->
+    <filesubmission points="100"/>                   <!-- points should be consistent with 'score:' property of JSON postback in step 2 above -->
+    <codeparam>
+      <grader_payload>
+      {"assignment_name": "assignment3",
+      "assignment_spec_uri": "git@github.com:saasbook/hw-bdd-cucumber-ci.git",
+      "autograder_type": "HW3Grader",
+	  "due_dates": {"2100-01-02": 1.0, "2100-01-03": 0.75, "2100-01-04": 0.50, "2100-01-05": 0.25}      }
+      </grader_payload> <!-- arbitrary string passed to autograder; could be a JSON object; we recommend
+                                                           using it to identify the assignment and/or problem being submitted -->
+    </codeparam>
+  </coderesponse>
+</problem>
+
+```
+
+This is an example autograder payload used for CS169x, for HW3. To set up an assignment to use a grader payload, you will need to create a submission of this format using the advanced XML editor in edX Studio. The XML layout should conform to this format. The following sections will cover how to configure the grader_payload to work for your course. 
+
+## Assignment name:  
+This is a name that identifies the name of the assignment. 
+
+#Setting up/ Modifying Autograder Operation: 
 
 * Currently autograder is deployed to Amazon EC2 on the saasbook account 
 * The instance is Aaron edXMOOCGrader Summer 15 Dev. Queue = cs169-rev-development, which uses the ssh key RAG-Summer-15.pem. Armando Fox, Chick Markley, Sam Joseph, Aaron Zhang have this key. aaron.zhang@berkeley.edu
