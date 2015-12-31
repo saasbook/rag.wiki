@@ -56,8 +56,19 @@ $ tmux attach -t rag-production-console
 $ ^C # kill current autograder, if running
 $ while true; do bundle exec ruby run_autograder.rb /home/ubuntu/rag_production/config/config.yml; done # run the autograder in a bash loop 
 ```
+
+##Autograder Logs
+Logs will only be saved to disk if the value ```log_value: true``` is set in the config file, otherwise log contents are printed to the console (STDOUT stream).  Under the top level directory ~/rag/, the folder logs/ will store all logs from the autograder. Logs are timestamped with system time of when the autograder was started. Logging can be set with severity level, 0 for debug level logging , 1 for error level logging. Levels above that won't produce any logs. 
+
+##Autograder Rubrics
+
+Solution rubrics are stored in the rubrics/ folder. The grader payload has a field for the URI of where the solutions can be found, which will accept .git repositories and direct download links. Solution rubrics are for all graders with the exception of the HW4 Grader .rb RSpec file, which the autograder will use to score student files. Rubrics will stay cached with the autograder for a day. For documentation on how to write your own rubric see the wiki page for rubrics. 
+
+##Autograder Submissions
+
+All student submissions are stored in the submissions/ folder. Submissions are stored in the following way: ```<one_way_edX_student_hash>/<assignment_name>/<assignment_time>/```. The contents of the actual submission will be stored inside that folder. If the submission is a zip file, the file directory is unzipped first before being placed into the assignment_time/ folder.     
+
 Autograder Queue Configuration: 
 Autograder Troubleshooting:
 HW4:
-
 
